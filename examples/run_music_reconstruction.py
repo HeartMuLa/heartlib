@@ -4,12 +4,31 @@ import argparse
 from pathlib import Path
 import shutil
 import subprocess
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import soundfile as sf
 import torch
 
 from heartlib.heartcodec.modeling_heartcodec import HeartCodec
+
+
+def _write_verified_wav(path: Path, output: np.ndarray, sample_rate: int) -> None:
+    path = path.resolve()
+    with TemporaryDirectory(prefix=".heartcodec-", dir=path.parent) as directory:
+        staged = Path(directory) / "reconstruction.wav"
+        sf.write(staged, output, sample_rate, format="WAV", subtype="PCM_24")
+        frames, channels = output.shape
+        with sf.SoundFile(staged) as wav:
+            if (wav.format, wav.subtype, wav.samplerate, wav.channels, wav.frames) != (
+                "WAV", "PCM_24", sample_rate, channels, frames
+            ):
+                raise RuntimeError("Written WAV does not match the expected output format or length")
+            if frames:
+                wav.seek(frames - 1)
+                if len(wav.read(1)) != 1:
+                    raise RuntimeError("Written WAV is missing its final frame")
+        staged.replace(path)
 
 
 def main():
@@ -99,7 +118,7 @@ def main():
             check=True,
         )
     else:
-        sf.write(save_path, output, model.sample_rate, subtype="PCM_24")
+        _write_verified_wav(save_path, output, model.sample_rate)
     print(f"Reconstructed audio saved to {save_path}")
 
 
