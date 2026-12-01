@@ -38,8 +38,9 @@ The example uses the bundled reference audio. To use your own authorized audio,
 replace `--input_path`. The example uses CUDA and
 saves a 320 kbps MP3 directly from float32 audio; MP3 output requires `ffmpeg`.
 Use `--save_path ./assets/recon.wav` for 24-bit PCM WAV output, or `--device cpu`
-to run on CPU. Mono input is duplicated to stereo, and output is trimmed to the
-input duration. Model weights and decoder computation remain FP32.
+to run on CPU. The example checks the written WAV format and frame count before
+replacing the destination. Mono input is duplicated to stereo, and output is
+trimmed to the input duration. Model weights and decoder computation remain FP32.
 
 | Argument | Default | Purpose |
 | --- | --- | --- |
