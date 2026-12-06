@@ -48,6 +48,16 @@ Our latest internal version of HeartMuLa-7B achieves **comparable performance wi
 
 🎵 Want to make songs without setting anything up? Try **[heartmula.com](https://heartmula.com/?utm_source=github&utm_medium=readme&utm_campaign=heartlib_highlight)** in your browser.
 
+**Online tools from the HeartMuLa team** (free to try, nothing to install):
+- [Change song lyrics and keep the original voice](https://heartmula.com/change-song-lyrics)
+- [Change one line of lyrics](https://heartmula.com/change-one-line-of-lyrics)
+- [AI cover song generator](https://heartmula.com/ai-cover-song-generator)
+- [Add vocals to an instrumental](https://heartmula.com/add-vocals-to-instrumental)
+- [Add music to your vocals](https://heartmula.com/add-music-to-vocals)
+- [Sing a song in another language](https://heartmula.com/sing-a-song-in-another-language)
+- [Online song editor](https://heartmula.com/ai-song-editor)
+
+
 ## 📰 News
 Join on Discord! [<img alt="join discord" src="https://img.shields.io/discord/1462999323422887958?color=%235865F2&logo=discord&logoColor=white&label=Discord"/>](https://discord.gg/Nf7SRkmWAE)
 
