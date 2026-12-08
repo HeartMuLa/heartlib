@@ -23,7 +23,9 @@
 ---
 # HeartMuLa: A Family of Open Sourced Music Foundation Models
 
-HeartMuLa is a family of open sourced music foundation models including: 
+HeartMuLa is a family of open-source (Apache 2.0) music foundation models. HeartMuLa generates full songs with vocals from your lyrics and style tags, in almost any language. You can run it locally with the code and weights here, or use it free online at [heartmula.com](https://heartmula.com) with no GPU and nothing to install. The website also lets you change the lyrics of an existing song, rewrite a single line, make covers, and edit any passage of a song.
+
+The family includes:
 1. HeartMuLa: a music language model that generates music conditioned on lyrics and tags with multilingual support covering almost all languages.
 2. HeartCodec: a 12.5 hz music codec with high reconstruction fidelity;
 3. HeartTranscriptor: a whisper-based model specifically tuned for lyrics transcription; Check [this page](./examples/README.md) for its usage.
